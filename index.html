@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turf 2050 · Benton Hodges</title>
+<meta name="claude:search" content="A one-page website for a turf technology consultant and speaker. Visitors read about keynote talks, advisory work for golf management companies and boards, free robotic mowing tools, and a short bio, then book a talk by email. It looks like an illustrated links-course poster with mountains, fescue and a robotic mower, in deep green and white with a golden accent.">
+<meta name="description" content="Benton Hodges — turf technology speaker and advisor. Talks and briefings for conferences, management companies and boards on robotic mowing, new-build operations and practical turf tech.">
+<meta property="og:title" content="Turf 2050 · Benton Hodges">
+<meta property="og:description" content="Practical turf technology talks and advisory for conferences, management companies and boards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, practical, superintendent-to-decision-maker; few words, real proof.
+   IDEA: an illustrated links yardage-book poster — the course of 2050.
+   PICTURE: Teton peaks over fescue dunes, a flag, and an RTK robot mower with signal arcs.
+   COLOUR and TYPE: deep fescue green ground bands, white, golden-fescue accent; Fraunces + Manrope.
+   LAYOUT: full-bleed hero scene, then Speaking, Advisory, Tools, About, Contact bands. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a14);--ink:light-dark(#14231a,#e9efe9);--mute:light-dark(#4b5d51,#a9b8ad);--green:#1d3b2a;--green2:light-dark(#2c5a40,#3f7a58);--gold:#d9a521;--line:light-dark(#dfe6e0,#24372b);--card:light-dark(#f4f7f3,#16251c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:21px;line-height:1.2}
+p{margin:0 0 12px;max-width:66ch}a{color:inherit}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.lede{color:var(--mute);font-size:18px;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--green) 94%,transparent);backdrop-filter:blur(8px);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:.01em}
+.brand b{font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:600}
+.brand span{opacity:.75;font-weight:500;font-size:14px}
+.nav{display:flex;gap:4px 18px;margin-left:auto;flex-wrap:wrap;align-items:center}
+.nav a{text-decoration:none;font-weight:500;opacity:.9;padding:8px 0}.nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.nav .btn{background:var(--gold);color:#1a1a12;padding:0 16px;min-height:40px;opacity:1}
+@media(max-width:760px){.nav a:not(.btn){display:none}.brand span{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="none" stroke="#d9a521" stroke-width="2"/><path d="M11 23V7l9 4-9 4" fill="#d9a521"/></svg><b>Turf 2050</b><span>Benton Hodges</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#speaking">Speaking</a><a href="#advisory">Advisory</a><a href="#tools">Tools</a><a href="#about">About</a>
+    <a class="btn" href="#contact">Book a talk</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{background:var(--green);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:0;position:relative;z-index:2;padding:clamp(48px,7vw,96px) max(5vw,16px) 0}
+.hero h1{font-size:clamp(38px,6vw,68px);max-width:15ch}
+.hero .lede{color:#d5e2d8;max-width:56ch;font-size:clamp(17px,1.6vw,19px)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.cta .a{background:var(--gold);color:#1a1a12}.cta .b{border-color:#ffffff66;color:#fff}.cta .b:hover{border-color:#fff}
+.who{margin-top:22px;font-size:14.5px;color:#bcd0c2}
+.scene{display:block;width:100%;height:clamp(220px,32vw,420px);margin-top:-10px}
+.mower{animation:roll 16s linear infinite}
+@keyframes roll{0%{transform:translateX(-160px)}100%{transform:translateX(1500px)}}
+.arc{animation:pulse 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center bottom}
+@keyframes pulse{0%{opacity:.9}100%{opacity:0}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>Turf technology, made practical.</h1>
+    <p class="lede">Talks and advisory for the people who run golf — conference audiences, management companies, and boards. Robotic mowing, new-build operations and the tech that actually earns its keep, from someone running a course right now.</p>
+    <div class="cta"><a class="btn a" href="#contact">Book a talk or briefing</a><a class="btn b" href="#speaking">See the talks</a></div>
+    <p class="who">Benton Hodges · Construction Superintendent, Grand Teton Club · Golfdom “Pardon My Tech” columnist</p>
+  </div>
+  <svg class="scene" viewBox="0 0 1400 420" preserveAspectRatio="xMidYMax slice" aria-label="Illustration of mountain peaks above links-style fescue dunes, a flagstick, and a robotic mower with GPS signal arcs">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3b2a"/><stop offset="1" stop-color="#2f5c43"/></linearGradient>
+      <linearGradient id="peak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9efe9"/><stop offset=".35" stop-color="#9fb3a6"/><stop offset="1" stop-color="#4a6b57"/></linearGradient>
+      <linearGradient id="dune" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a23a"/><stop offset="1" stop-color="#8d7a2e"/></linearGradient>
+      <linearGradient id="fw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f9a5c"/><stop offset="1" stop-color="#3b7344"/></linearGradient>
+    </defs>
+    <rect width="1400" height="420" fill="url(#sky)"/>
+    <path d="M520 250 L700 40 L760 110 L800 70 L900 210 L980 150 L1120 260Z" fill="url(#peak)"/>
+    <path d="M700 40 L760 110 L730 120 L700 80 L660 125Z M800 70 L840 128 L812 120Z" fill="#fff" opacity=".85"/>
+    <path d="M300 260 L430 160 L520 250Z M1080 255 L1190 175 L1300 262Z" fill="#4a6b57"/>
+    <path d="M0 300 C160 240 300 250 420 280 C560 230 700 250 820 285 C960 240 1120 250 1400 280 V420 H0Z" fill="url(#dune)"/>
+    <g stroke="#e3c46a" stroke-width="2" opacity=".55" fill="none">
+      <path d="M60 276 l4 -16 M90 270 l-3 -14 M140 262 l5 -18 M470 272 l-4 -15 M520 262 l4 -17 M890 270 l-4 -16 M1010 262 l5 -18 M1240 268 l-3 -15 M1300 272 l4 -16"/>
+    </g>
+    <path d="M0 340 C240 300 520 310 760 330 C980 348 1200 320 1400 330 V420 H0Z" fill="url(#fw)"/>
+    <g stroke="#ffffff" stroke-opacity=".12" stroke-width="18"><path d="M0 372 H1400 M0 404 H1400"/></g>
+    <ellipse cx="1040" cy="338" rx="70" ry="12" fill="#7fbf74"/>
+    <line x1="1050" y1="338" x2="1050" y2="250" stroke="#f2f2f2" stroke-width="3"/>
+    <path d="M1050 252 L1092 265 L1050 278Z" fill="#d9a521"/>
+    <g class="mower">
+      <g transform="translate(0 340)">
+        <path class="arc" d="M30 -44 a26 26 0 0 1 52 0" fill="none" stroke="#d9a521" stroke-width="3"/>
+        <path class="arc" style="animation-delay:.8s" d="M18 -48 a38 38 0 0 1 76 0" fill="none" stroke="#d9a521" stroke-width="2.5"/>
+        <line x1="56" y1="-40" x2="56" y2="-22" stroke="#e9efe9" stroke-width="3"/>
+        <rect x="20" y="-24" width="72" height="22" rx="9" fill="#e9efe9"/>
+        <rect x="20" y="-12" width="72" height="10" rx="4" fill="#c9d3cb"/>
+        <circle cx="34" cy="2" r="8" fill="#14231a"/><circle cx="80" cy="2" r="8" fill="#14231a"/>
+        <rect x="-140" y="-4" width="150" height="12" fill="#8ccc7e" opacity=".55"/>
+      </g>
+    </g>
+  </svg>
+</section>
+
+<style>
+.proof{background:var(--card);border-bottom:1px solid var(--line)}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:22px max(5vw,16px)}
+.proof div{font-size:14.5px;color:var(--mute);line-height:1.4}.proof b{display:block;color:var(--ink);font-size:16px}
+@media(max-width:820px){.proof .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="proof"><div class="wrap">
+  <div><b>Golfdom columnist</b>Award-winning “Pardon My Tech”</div>
+  <div><b>2026 new build</b>Superintendent, Grand Teton Club, Tetonia ID</div>
+  <div><b>Kress Certified Retailer</b>RTKn robotic mowers, Mountain West</div>
+  <div><b>Research roots</b>Turfgrass research, Mississippi State</div>
+</div></div>
+
+<style>
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.aud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:40px}
+.aud article{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--bg)}
+.aud h3{margin-bottom:8px}.aud p{color:var(--mute);margin:0;font-size:15.5px}
+.aud .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--green2);margin-bottom:10px}
+.talks{border-top:2px solid var(--ink)}
+.talk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) auto;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.talk h3{font-size:20px}.talk p{margin:0;color:var(--mute);font-size:15.5px}
+.talk .len{font-size:13.5px;font-weight:700;white-space:nowrap;color:var(--green2)}
+@media(max-width:820px){.aud{grid-template-columns:minmax(0,1fr)}.talk{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section class="band" id="speaking"><div class="wrap">
+  <div class="sec-head"><div><h2>Speaking</h2><p class="lede">Every talk is tuned to the room. Same expertise, different decision.</p></div></div>
+  <div class="aud">
+    <article><span class="tag">Conferences &amp; chapters</span><h3>For superintendents and crews</h3><p>Keynotes, education sessions and panels. Field-level detail: what worked, what broke, and what to try Monday.</p></article>
+    <article><span class="tag">Management companies</span><h3>For regional and portfolio leaders</h3><p>How to roll technology across many properties — standards, staffing, vendor selection and where robotics fits a portfolio.</p></article>
+    <article><span class="tag">Boards &amp; green committees</span><h3>For owners and members</h3><p>Plain-English briefings on cost, risk and timeline, so capital decisions on equipment and labor are made with eyes open.</p></article>
+  </div>
+  <div class="talks" id="talklist"></div>
+  <p class="lede" style="margin-top:18px">Formats: 10-minute lightning talk up to 60-minute keynote, half-day workshops, panels, and private board sessions. In person across the Mountain West, virtual anywhere.</p>
+</div></section>
+
+<style>
+.adv{background:var(--green);color:#fff}
+.adv .lede{color:#cfe0d4}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#ffffff22;border-radius:16px;overflow:hidden;margin-top:30px}
+.grid4 article{background:var(--green);padding:26px}
+.grid4 h3{color:#fff;margin-bottom:8px}.grid4 p{color:#cfe0d4;margin:0 0 10px;font-size:15.5px}
+.grid4 ul{margin:0;padding-left:18px;color:#e8efe9;font-size:15px}
+.grid4 .k{color:var(--gold);font-weight:700;font-size:13.5px;display:block;margin-bottom:6px}
+@media(max-width:760px){.grid4{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band adv" id="advisory"><div class="wrap">
+  <h2>Advisory</h2>
+  <p class="lede">Short, focused engagements with a clear deliverable. No long retainers required.</p>
+  <div class="grid4">
+    <article><span class="k">Assessment</span><h3>Technology roadmap</h3><p>A walk of your property and operation, ending in a ranked plan.</p><ul><li>Equipment, irrigation tech and digital platforms</li><li>What to buy, what to wait on, what to skip</li></ul></article>
+    <article><span class="k">Robotics</span><h3>Robotic mowing readiness</h3><p>The eight barriers to full-course adoption, scored for your site.</p><ul><li>Site design, RTK coverage and charging layout</li><li>Fleet sizing and labor reallocation</li></ul></article>
+    <article><span class="k">Decision support</span><h3>Board &amp; ownership briefings</h3><p>A written case and a presentation your board can act on.</p><ul><li>Capital requests, fleet plans and budgets</li><li>Risk, payback and phasing in plain terms</li></ul></article>
+    <article><span class="k">New builds</span><h3>Grow-in &amp; opening operations</h3><p>Lessons from a 2026 build, applied to yours before you open.</p><ul><li>Operating budgets and equipment packages</li><li>Crew systems: communication, scheduling, training</li></ul></article>
+  </div>
+</div></section>
+
+<style>
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.tool{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:14px;padding:22px;text-decoration:none;background:var(--card);transition:transform .2s,border-color .2s}
+.tool:hover{transform:translateY(-3px);border-color:var(--green2)}
+.tool p{color:var(--mute);margin:0;font-size:15.5px}.tool .go{margin-top:auto;font-weight:700;color:var(--green2);font-size:15px}
+@media(max-width:820px){.tools{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="tools"><div class="wrap">
+  <h2>Free tools &amp; writing</h2>
+  <p class="lede">Start here before we talk.</p>
+  <div class="tools">
+    <a class="tool" href="https://main.d1qwaliqdmn0m8.amplifyapp.com/" target="_blank" rel="noopener"><h3>Robotic Mower Readiness Score</h3><p>Score your course against the eight barriers to autonomous mowing. Beta.</p><span class="go">Take the score →</span></a>
+    <a class="tool" href="https://www.flipsnack.com/75EFF588B7A/b8ece2a3-b110-478d-97c8-079cbaac4482" target="_blank" rel="noopener"><h3>Guide to Robotic Mowing</h3><p>A practical primer for superintendents, GMs and committees.</p><span class="go">Read the guide →</span></a>
+    <a class="tool" href="https://www.golfdom.com/author/benton-hodges/" target="_blank" rel="noopener"><h3>Pardon My Tech</h3><p>The Golfdom column archive — turf tech with a people-first mindset.</p><span class="go">Read the columns →</span></a>
+  </div>
+</div></section>
+
+<style>
+.about{background:var(--card);border-block:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.photo{aspect-ratio:4/5;border-radius:16px;background:var(--green);display:grid;place-items:center;overflow:hidden;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.photo span{font-family:Fraunces,Georgia,serif;color:var(--gold);font-size:72px}
+.about h2{margin-bottom:16px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;margin-top:20px;padding:0;list-style:none;font-size:15.5px}
+.facts li{border-top:1px solid var(--line);padding-top:10px}.facts b{display:block}
+@media(max-width:700px){.about .wrap{grid-template-columns:minmax(0,1fr)}.photo{max-width:240px}.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band about" id="about"><div class="wrap">
+  <div class="photo"><span aria-hidden="true">BH</span><img src="assets/headshot.jpg" alt="Benton Hodges" onerror="this.remove()"></div>
+  <div>
+    <h2>Benton Hodges</h2>
+    <p>I started in turfgrass research at Mississippi State, then spent nearly a decade as an assistant superintendent at high-end private clubs in the Mountain West. For the past several years I've focused on technology — especially autonomous mowing — and how to adopt it without losing the people side of the operation.</p>
+    <p>In 2026 I'm the Construction Superintendent at Grand Teton Club, a links-style 18 + 9 hole private development in Tetonia, Idaho. That means my talks come from the field, not a slide library: budgets, grow-in, crews and robots, all live.</p>
+    <ul class="facts">
+      <li><b>Writing</b>Golfdom “Pardon My Tech” column</li>
+      <li><b>Current role</b>Construction Superintendent, Grand Teton Club</li>
+      <li><b>Specialty</b>Robotic mowing, RTK site design, crew systems</li>
+      <li><b>Based in</b>Teton Valley, Idaho</li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--green);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.contact .lede{color:#cfe0d4}
+.pick{display:grid;gap:10px}
+.pick a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:56px;padding:12px 18px;border-radius:12px;background:#ffffff12;border:1px solid #ffffff2a;text-decoration:none;font-weight:700}
+.pick a:hover{background:#ffffff22;border-color:var(--gold)}.pick a span{color:var(--gold)}
+.mail{margin-top:18px;font-size:15.5px;color:#cfe0d4}.mail a{color:#fff;font-weight:700}
+@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Let's plan your session.</h2>
+    <p class="lede">Tell me the audience, date and what you want them to walk away with. I'll reply within two business days with a fit and a quote.</p>
+    <p class="mail">Email <a href="mailto:benton@turf2050.com">benton@turf2050.com</a> · X <a href="https://x.com/bphturf" target="_blank" rel="noopener">@bphturf</a></p>
+  </div>
+  <div class="pick" id="pick"></div>
+</div></section>
+
+<style>
+.foot{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+.foot .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between}
+</style>
+<footer class="foot"><div class="wrap">
+  <span>© 2026 Mountain West Turf Technologies, LLC · Turf 2050</span>
+  <span><a href="https://www.turf2050.com/adventures-outside-turf">Adventures outside turf</a></span>
+</div></footer>
+
+<script>
+{
+  const talks=[
+    ["I Survived the 2026 Season","A superintendent's account of building a links course from dirt: budgets, grow-in, crew and the surprises nobody puts in the plan.","10–45 min"],
+    ["Your Robotic Mower Readiness Score","The eight barriers to full-course autonomous mowing, and how to score and clear them at your property.","30–60 min"],
+    ["The Five Foundations of Turf Tech","A framework for choosing technology that fits your people, connectivity and budget — before you buy.","30–45 min"],
+    ["When Turf Tech Goes Wrong","Honest stories of tech failures in the field, and the habits that keep a bad day from becoming a bad season.","20–30 min"]
+  ];
+  document.getElementById('talklist').innerHTML=talks.map(t=>`<div class="talk"><h3>${t[0]}</h3><p>${t[1]}</p><span class="len">${t[2]}</span></div>`).join('');
+  const em='benton@turf2050.com';
+  const asks=[
+    ["Conference or chapter talk","Speaking request: conference / chapter"],
+    ["Management company meeting","Speaking request: management company meeting"],
+    ["Board or committee briefing","Briefing request: board / green committee"],
+    ["Advisory or assessment","Advisory inquiry"]
+  ];
+  const body=encodeURIComponent("Event / organization:\nDate(s):\nAudience and size:\nIn person or virtual:\nWhat should they walk away with:\n");
+  document.getElementById('pick').innerHTML=asks.map(a=>`<a href="mailto:${em}?subject=${encodeURIComponent(a[1])}&body=${body}">${a[0]}<span>→</span></a>`).join('');
+}
+</script>
+</body>
+</html>
