@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robotic Mower Readiness Score</title>
+<meta name="claude:search" content="An interactive readiness assessment for robotic mowing on golf courses and sports fields. Visitors rate ten site factors on sliders, size a robot fleet from acreage, compare the cost of traditional and robotic mowing with a payback chart, and get a scored action plan they can copy or email. Styled in deep green and lime like a course yardage book.">
+<meta name="description" content="Score your golf course or sports field for robotic mower adoption, size a fleet, estimate payback, and get an action plan. By Mountain West Turf Technologies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a superintendent's working tool — direct, practical, honest about trade-offs.
+   IDEA: a yardage book for robots — every factor scored, every barrier paired with a fix.
+   PICTURE: the live score card (big number, tier, ten bars, top barriers) beside the questions.
+   COLOUR and TYPE: brand green #20522f, lime #73c333; chart pair blue #3f63b0 vs green #5ea83a (validated); Fraunces + Manrope.
+   LAYOUT: sticky score card right, four numbered steps left; stacks to one column below 980px. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f3,#0f1a14);--panel:light-dark(#fff,#16251c);--ink:light-dark(#14231a,#e9efe9);--mute:light-dark(#4b5d51,#a9b8ad);--line:light-dark(#dbe3dc,#26392d);--green:#20522f;--lime:#73c333;--deep:light-dark(#20522f,#8fd46a);--trad:light-dark(#3f63b0,#6b8fdc);--robo:light-dark(#5ea83a,#4f9a32);--warn:light-dark(#a3470f,#f0a868)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3vw,34px)}h3{font-size:19px;line-height:1.25}
+p{margin:0 0 10px}a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:var(--green);color:#fff}
+.top .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px);flex-wrap:wrap}
+.top img{height:40px;width:auto;display:block}
+.steps{display:flex;gap:4px 16px;margin-left:auto;flex-wrap:wrap}
+.steps a{text-decoration:none;font-weight:600;font-size:15px;opacity:.9;padding:8px 0}.steps a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:700px){.steps{display:none}}
+.intro{background:var(--green);color:#fff;padding:28px max(4vw,16px) 34px}
+.intro .in{max-width:1240px;margin:0 auto}
+.intro h1{font-size:clamp(32px,5vw,50px)}
+.intro p{color:#d3e3d7;max-width:70ch;margin-top:10px;font-size:17px}
+</style>
+<header class="top"><div class="in">
+  <a href="../"><img src="../assets/logo-reverse.png" alt="Mountain West Turf Technologies — home"></a>
+  <nav class="steps" aria-label="Steps"><a href="#site">1 · Site</a><a href="#score">2 · Score</a><a href="#costs">3 · Costs</a><a href="#plan">4 · Plan</a></nav>
+</div></header>
+<section class="intro"><div class="in">
+  <h1>Robotic Mower Readiness Score</h1>
+  <p>Rate ten factors that decide whether autonomous mowing will work on your golf course or sports fields. Then size a fleet, check the payback, and leave with a plan. A low score doesn't mean it's impossible. It means you'll need more workarounds, and this tool tells you which ones.</p>
+</div></section>
+
+<style>
+.layout{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 60px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.4vw,28px)}
+.stack{display:grid;gap:24px}
+.lead{color:var(--mute);margin-top:6px;max-width:66ch}
+.side{position:sticky;top:76px}
+@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}}
+/* score card */
+.big{display:flex;align-items:baseline;gap:10px;margin:6px 0 2px}
+.big b{font-family:Fraunces,Georgia,serif;font-size:72px;line-height:1;color:var(--deep)}
+.big span{color:var(--mute);font-weight:700}
+.tier{font-weight:800;font-size:18px}
+.tierline{color:var(--mute);font-size:14.5px;margin-top:4px}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:14px 0 16px}
+.meter i{display:block;height:100%;background:var(--lime);border-radius:5px;transition:width .3s}
+.bars{display:grid;gap:7px;font-size:13.5px}
+.bar{display:grid;grid-template-columns:118px minmax(0,1fr) 22px;gap:8px;align-items:center}
+.bar .t{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--deep);border-radius:0 4px 4px 0}
+.bar.low .t i{background:var(--warn)}
+.bar .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.bar .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14.5px}
+.mini b{display:block;margin-bottom:4px}
+.mini ol{margin:0;padding-left:20px;color:var(--mute)}
+</style>
+<main class="layout">
+<div class="stack">
+
+<style>
+.kicker{font-weight:800;color:var(--deep);font-size:14px;margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.f label{display:block;font-weight:700;font-size:14.5px;margin-bottom:5px}
+.f small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+input[type=number],select{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+.areas{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.areas th{text-align:left;font-size:13.5px;color:var(--mute);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--line)}
+.areas td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.areas td:nth-child(2),.areas th:nth-child(2){width:130px}
+.areas input{min-height:40px}
+.areas tfoot td{font-weight:800;border-bottom:0}
+.note{font-size:13.5px;color:var(--mute);margin-top:12px}
+.sug{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px dashed var(--line)}
+.sug div{font-size:14px;color:var(--mute)}.sug b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="card" id="site">
+  <div class="kicker">Step 1</div>
+  <h2>Your site</h2>
+  <p class="lead">Where would robots actually mow? Count only the acres you'd hand to a robot. Greens, tees and fairways usually stay with reel mowers for now.</p>
+  <div class="grid2">
+    <div class="f"><label for="ftype">Facility type</label><select id="ftype"><option>18-hole golf course</option><option>9-hole golf course</option><option>27+ hole golf facility</option><option>Sports fields / complex</option><option>Campus or grounds</option></select></div>
+    <div class="f"><label for="apr">Acres per robot</label><input id="apr" type="number" min="0.5" step="0.5" value="4"><small>Planning assumption. Confirm with your dealer for your model, terrain and cut frequency.</small></div>
+  </div>
+  <table class="areas"><thead><tr><th>Area</th><th>Acres</th></tr></thead><tbody id="areaRows"></tbody><tfoot><tr><td>Total robot-mowable acres</td><td id="acreTotal">0</td></tr></tfoot></table>
+  <div class="sug"><div><b id="sugRobots">0</b>Suggested robots</div><div><b id="sugDocks">0</b>Charging stations (one per robot)</div><div><b id="sugZones">0</b>Mowing areas to map</div></div>
+</section>
+
+<style>
+.qs{display:grid;gap:14px;margin-top:18px}
+.q{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg)}
+.q .hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.q .val{font-family:Fraunces,Georgia,serif;font-size:28px;color:var(--deep);font-variant-numeric:tabular-nums;min-width:2ch;text-align:right}
+.q p.ask{color:var(--mute);margin:4px 0 10px;font-size:15px}
+.q input[type=range]{width:100%;height:44px;accent-color:var(--green);margin:0}
+.ends{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute);font-weight:700}
+.read{margin-top:10px;font-size:14.5px;padding:10px 12px;border-radius:10px;background:var(--panel);border-left:4px solid var(--deep)}
+.q.low .read{border-left-color:var(--warn)}
+.read b{display:block;font-size:13.5px}
+</style>
+<section class="card" id="score">
+  <div class="kicker">Step 2</div>
+  <h2>Score the ten factors</h2>
+  <p class="lead">Slide each from 1 (major barrier) to 10 (no barrier). Each card tells you what your score means and what to do about it.</p>
+  <div class="qs" id="qs"></div>
+</section>
+
+<style>
+.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px;margin-top:18px}
+.inputs fieldset{border:0;padding:0;margin:0;display:grid;gap:12px}
+.inputs legend{font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:center;font-size:14.5px}
+.row label{font-weight:600}
+.useSug{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:700;cursor:pointer;justify-self:start}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.kpi span{font-size:13.5px;color:var(--mute);font-weight:700}
+.kpi b{display:block;font-family:Fraunces,Georgia,serif;font-size:clamp(22px,2.4vw,30px);font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:2px}
+.kpi small{display:block;color:var(--mute);font-size:13px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin:20px 0 6px}
+.legend span{display:flex;align-items:center;gap:7px}
+.fig{position:relative;height:300px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.5px;box-shadow:0 6px 20px #0002;opacity:0;transition:opacity .12s;white-space:nowrap;z-index:2}
+.tip b{display:block}
+.cmp{width:100%;border-collapse:collapse;margin-top:18px;font-size:14.5px}
+.cmp th,.cmp td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.cmp th:first-child,.cmp td:first-child{text-align:left;white-space:normal}
+.cmp thead th{font-size:13.5px;color:var(--mute)}
+@media(max-width:820px){.inputs{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="card" id="costs">
+  <div class="kicker">Step 3</div>
+  <h2>Costs and payback</h2>
+  <p class="lead">Compare the mowing you'd replace with a robot fleet over the same acres. The starting numbers are sample values. Swap in your own.</p>
+  <div class="inputs">
+    <fieldset id="tradF"><legend><i class="sw" style="background:var(--trad)"></i>Traditional mowing</legend></fieldset>
+    <fieldset id="roboF"><legend><i class="sw" style="background:var(--robo)"></i>Robotic mowing</legend></fieldset>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><span>Annual savings</span><b id="kSave">–</b><small id="kSaveS"></small></div>
+    <div class="kpi"><span>Payback</span><b id="kPay">–</b><small>on the extra upfront cost</small></div>
+    <div class="kpi"><span>Labor hours freed</span><b id="kHrs">–</b><small>per year, for detail work</small></div>
+    <div class="kpi"><span>Fuel avoided</span><b id="kFuel">–</b><small>gallons per year</small></div>
+  </div>
+  <div class="legend"><span><i class="sw" style="background:var(--trad)"></i>Traditional · cumulative cost</span><span><i class="sw" style="background:var(--robo)"></i>Robotic · cumulative cost</span></div>
+  <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Cumulative cost over seven years, traditional versus robotic mowing"></svg><div class="tip" id="tip"></div></div>
+  <table class="cmp" id="cmp"></table>
+  <p class="note">Estimates only. Robot labor uses the same hourly rate for monitoring and troubleshooting. Excludes financing, resale value, insurance and incentives.</p>
+</section>
+
+<style>
+.verdict{padding:18px 20px;border-radius:14px;background:var(--green);color:#fff;margin-top:16px}
+.verdict b{font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:600;display:block}
+.verdict p{color:#d3e3d7;margin:6px 0 0}
+.fixes{display:grid;gap:12px;margin-top:18px}
+.fix{border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:12px;padding:14px 16px;background:var(--bg)}
+.fix h3{display:flex;justify-content:space-between;gap:12px}
+.fix h3 span{font-family:Manrope,sans-serif;font-size:14px;color:var(--warn);font-weight:800;white-space:nowrap}
+.fix ul{margin:8px 0 0;padding-left:20px;font-size:15px}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.phase{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);font-size:14.5px}
+.phase b{display:block;font-size:15.5px;margin-bottom:4px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;font-weight:800;text-decoration:none;cursor:pointer;border:2px solid var(--green);background:transparent}
+.btn.p{background:var(--lime);border-color:var(--lime);color:#14231a}
+.status{font-size:14px;color:var(--mute);margin-top:10px;min-height:1.4em}
+@media(max-width:700px){.phases{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="card" id="plan">
+  <div class="kicker">Step 4</div>
+  <h2>Your plan</h2>
+  <div class="verdict" id="verdict"></div>
+  <h3 style="margin-top:22px">Fix these first</h3>
+  <div class="fixes" id="fixes"></div>
+  <h3 style="margin-top:22px">Suggested rollout</h3>
+  <div class="phases" id="phases"></div>
+  <div class="acts">
+    <a class="btn p" id="mail" href="mailto:benton@turf2050.com">Email my results to Benton</a>
+    <button class="btn" id="copy" type="button">Copy summary</button>
+    <button class="btn" id="reset" type="button">Start over</button>
+  </div>
+  <p class="status" id="status" aria-live="polite">Want a second opinion? Email benton@turf2050.com and I'll review your score with you.</p>
+</section>
+</div>
+
+<aside class="side card" aria-label="Live score">
+  <div class="kicker">Your readiness score</div>
+  <div class="big"><b id="total">0</b><span>/ 100</span></div>
+  <div class="tier" id="tier"></div>
+  <div class="tierline" id="tierline"></div>
+  <div class="meter"><i id="meter"></i></div>
+  <div class="bars" id="bars"></div>
+  <div class="mini"><b>Biggest barriers</b><ol id="top3"></ol></div>
+</aside>
+</main>
+
+<footer style="padding:22px max(4vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mute)"><div style="max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between"><span>© 2026 Mountain West Turf Technologies, LLC</span><span>Based on the eight-barrier framework from Golfdom's “Pardon My Tech,” expanded to ten factors. <a href="../">turf2050.com</a></span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='mwtt-readiness-v1';
+const AREAS=[['rough','Rough and native edges',18],['banks','Banks and surrounds',4],['range','Practice range',6],['grounds','Clubhouse lawns and grounds',2],['fields','Sports fields',0]];
+const F=[
+ {id:'terrain',n:'Terrain & slope',s:'Terrain',q:'How steep or flat are the areas you want robots to mow?',lo:'Steep',hi:'Flat',
+  r:['Slopes will limit where robots can go. Keep steep banks with your crew or a slope mower, and start robots on the flat, open areas.','Mostly workable. Map the steep pockets as no-go zones and test a robot on your worst slope before you commit.','Terrain is not a barrier. Robots can cover nearly everything you listed.'],
+  fix:['Walk the property with a slope gauge and flag anything past the robot\'s rated grade','Exclude steep banks from robot zones and keep them on a hand or slope mower','Pilot on the flattest connected area first']},
+ {id:'power',n:'Power infrastructure',s:'Power',q:'Is power available where charging stations would go?',lo:'Poor',hi:'Excellent',
+  r:['Power is your hardest barrier. Charging stations need power near each mowing area, and trenching is often the biggest hidden cost.','Some areas have power, some don\'t. Put the first robots where power exists and add circuits over time.','Power is ready. Docks can go where the robots work, which keeps travel short.'],
+  fix:['Map every existing power source: restrooms, pump houses, irrigation satellites, shelters','Price trenching and new circuits, and fold it into other projects (irrigation, cart paths) to share the cost','Place docks so each robot travels as little as possible to reach its area']},
+ {id:'conn',n:'Connectivity & cellular',s:'Connectivity',q:'How reliable is cellular or Wi-Fi coverage across the property?',lo:'Weak',hi:'Strong',
+  r:['Weak signal means missed alerts and remote control that drops out. You\'ll need a fix before robots run unattended.','Coverage is patchy. Plan on boosters or mesh Wi-Fi for the dead spots.','Coverage is strong. Remote monitoring and alerts will just work.'],
+  fix:['Drive the property with your carrier\'s phone and log signal bars by hole or field','Check which carrier the robot platform uses and whether it supports Wi-Fi fallback','Budget for a cellular booster or mesh Wi-Fi in the dead zones']},
+ {id:'trees',n:'Tree cover & RTK interference',s:'Tree cover',q:'How much tree canopy or structure blocks open sky over mowing areas?',lo:'Dense',hi:'Open',
+  r:['Heavy canopy blocks the satellite signal robots use to navigate. Expect accuracy problems under trees.','Some shaded areas. Test signal under the worst canopy and leave the darkest spots to the crew.','Open sky. RTK positioning will be accurate and reliable.'],
+  fix:['Test RTK fix quality under your densest canopy before mapping','Place the RTK base station with a clear view of the sky','Leave the darkest tree-lined areas off the robot map at first']},
+ {id:'layout',n:'Property layout',s:'Layout',q:'Are the mowing areas connected, or separated by roads, water, paths or play?',lo:'Separated',hi:'Connected',
+  r:['Separated areas mean each one needs its own robot and dock, which raises the fleet size and cost.','Partly connected. Design crossings over paths so one robot can serve neighboring areas.','Well connected. Robots can roam between areas, so you need fewer of them.'],
+  fix:['Group areas into clusters one robot can reach without crossing roads or water','Design safe crossings over cart paths where the platform allows it','Size the fleet by cluster, not by total acres']},
+ {id:'play',n:'Traffic & play',s:'Traffic',q:'How much time is available to mow? Can robots run during play or events?',lo:'Restrictive',hi:'24/7',
+  r:['Tight mowing windows leave robots too few hours to keep up. You\'ll need more robots or overnight mowing.','Workable with scheduling. Overnight and early-morning windows usually close the gap.','Open schedule. Robots can run as many hours as they need.'],
+  fix:['Get board or ownership approval for overnight mowing','Set schedules around tee times, events and irrigation cycles','Brief members and staff on what the robots do and how to share space']},
+ {id:'water',n:'Water & drainage',s:'Drainage',q:'How well do the mowing areas drain after rain or irrigation?',lo:'Poor',hi:'Excellent',
+  r:['Wet, soft ground causes ruts and stuck robots. Fix drainage or keep wet areas off the map.','Some wet spots. Use rain delays and exclude the low areas until they\'re fixed.','Drainage is good. Robots can run soon after rain or irrigation.'],
+  fix:['Flag chronic wet areas and exclude them from robot zones','Set rain-delay rules and keep robots off during irrigation cycles','Add the worst spots to your drainage project list']},
+ {id:'bound',n:'Boundaries & hazards',s:'Boundaries',q:'How complex are perimeters, no-go zones, bunkers, water and obstacles?',lo:'Risky',hi:'Clear',
+  r:['Complex boundaries take real time to map and maintain. Budget setup time and expect adjustments in the first month.','Moderate complexity. Map hazards carefully and walk each zone after the first runs.','Simple boundaries. Mapping will be quick.'],
+  fix:['Walk and map every bunker, water edge, sprinkler box and bed as a no-go zone','Leave a safety buffer from water and drop-offs','Re-check maps after construction or renovation work']},
+ {id:'sec',n:'Vandalism & security',s:'Security',q:'How exposed are the robots to theft or tampering?',lo:'High risk',hi:'Secure',
+  r:['High exposure. Plan on security before robots run unattended, especially overnight.','Some risk. Use the platform\'s PIN lock, GPS tracking and geofence alerts, and add a camera if you can.','Low risk. Standard locks and tracking are enough.'],
+  fix:['Turn on PIN lock, GPS tracking and geofence or lift alarms','Put docks near buildings or cameras where possible','Confirm insurance covers robots on the property']},
+ {id:'svc',n:'Service model',s:'Service',q:'How much outside support will you need to keep robots running?',lo:'Full service',hi:'In-house expert',
+  r:['You\'ll need a strong service agreement. Pick a dealer who can respond fast and train your team.','Shared support works. Name one staff member as the robot lead and pair them with dealer support.','You have in-house expertise. Your team can handle routine service and troubleshooting.'],
+  fix:['Name one staff member as the robot lead and get them trained','Choose a dealer with local service and clear response times','Stock blades, wheels and common spare parts']}
+];
+const TRAD=[['tInit','Mower replacement cost ($)',75000,1000],['tFuel','Fuel per mowing (gal)',8,0.5],['tGas','Fuel price ($/gal)',4,0.05],['tEv','Mowings per week',3,1],['tWk','Mowing weeks per year',26,1],['tRate','Labor rate ($/hr)',20,0.5],['tHrs','Labor hours per mowing',6,0.5],['tRep','Repairs and parts ($/yr)',4000,100]];
+const ROBO=[['rUnit','Robot cost ($/unit)',10000,500],['rN','Robots needed',8,1],['rInfra','Install, power and docks ($)',15000,500],['rElec','Electricity ($/unit/yr)',60,5],['rHrs','Monitoring labor (hrs/week/unit)',0.5,0.25],['rSvc','Service and parts ($/unit/yr)',300,25]];
+const defaults=()=>{const o={ftype:'18-hole golf course',apr:4,areas:{},scores:{}};AREAS.forEach(a=>o.areas[a[0]]=a[2]);F.forEach(f=>o.scores[f.id]=5);[...TRAD,...ROBO].forEach(x=>o[x[0]]=x[2]);return o};
+let S=defaults();
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v)S=Object.assign(defaults(),v)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>(n<0?'−':'')+'$'+Math.round(Math.abs(n)).toLocaleString('en-US');
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
+const band=v=>v<=4?0:v<=7?1:2;
+
+// build step 1
+$('areaRows').innerHTML=AREAS.map(a=>`<tr><td><label for="a_${a[0]}">${a[1]}</label></td><td><input type="number" id="a_${a[0]}" min="0" step="0.5" inputmode="decimal"></td></tr>`).join('');
+// build step 2
+$('qs').innerHTML=F.map((f,i)=>`<div class="q" id="q_${f.id}"><div class="hd"><h3><label for="s_${f.id}">${i+1}. ${f.n}</label></h3><span class="val" id="v_${f.id}"></span></div><p class="ask">${f.q}</p><input type="range" id="s_${f.id}" min="1" max="10" step="1" aria-describedby="r_${f.id}"><div class="ends"><span>1 · ${f.lo}</span><span>10 · ${f.hi}</span></div><div class="read" id="r_${f.id}"></div></div>`).join('');
+// build step 3
+const field=x=>`<div class="row"><label for="${x[0]}">${x[1]}</label><input type="number" id="${x[0]}" min="0" step="${x[3]}" inputmode="decimal"></div>`;
+$('tradF').insertAdjacentHTML('beforeend',TRAD.map(field).join(''));
+$('roboF').insertAdjacentHTML('beforeend',ROBO.map(field).join('')+'<button class="useSug" id="useSug" type="button">Use suggested robot count</button>');
+
+const fill=()=>{
+  $('ftype').value=S.ftype;$('apr').value=S.apr;
+  AREAS.forEach(a=>$('a_'+a[0]).value=S.areas[a[0]]);
+  F.forEach(f=>$('s_'+f.id).value=S.scores[f.id]);
+  [...TRAD,...ROBO].forEach(x=>$(x[0]).value=S[x[0]]);
+};
+
+const TIERS=[[80,'Ready to scale','Few barriers. You can plan a full rollout across the acres you listed.'],[60,'Ready with workarounds','A good candidate. Clear the top barriers and robots should run well.'],[40,'Pilot first','Prove it on one area before you buy a fleet. Fix the top barriers in parallel.'],[0,'Groundwork needed','Major barriers stand in the way. Invest in infrastructure first, or start very small.']];
+const tierOf=t=>TIERS.find(x=>t>=x[0]);
+
+let calc={};
+const compute=()=>{
+  const acres=AREAS.reduce((s,a)=>s+num(S.areas[a[0]]),0);
+  const sug=acres>0?Math.max(1,Math.ceil(acres/Math.max(.5,num(S.apr)))):0;
+  const zones=AREAS.filter(a=>num(S.areas[a[0]])>0).length;
+  const total=F.reduce((s,f)=>s+num(S.scores[f.id]),0);
+  const g=k=>num(S[k]);
+  const runs=g('tEv')*g('tWk');
+  const tFuelCost=g('tFuel')*g('tGas')*runs, tLabor=g('tRate')*g('tHrs')*runs, tAnnual=tFuelCost+tLabor+g('tRep');
+  const rCap=g('rUnit')*g('rN')+g('rInfra');
+  const rElec=g('rElec')*g('rN'), rLaborHrs=g('rHrs')*g('rN')*g('tWk'), rLabor=rLaborHrs*g('tRate'), rSvc=g('rSvc')*g('rN'), rAnnual=rElec+rLabor+rSvc;
+  const save=tAnnual-rAnnual, extra=rCap-g('tInit');
+  const pay=save>0?(extra<=0?0:extra/save):Infinity;
+  calc={acres,sug,zones,total,tFuelCost,tLabor,tAnnual,rCap,rElec,rLabor,rSvc,rAnnual,save,extra,pay,hrs:g('tHrs')*runs-rLaborHrs,fuel:g('tFuel')*runs,tInit:g('tInit'),tRep:g('tRep')};
+};
+
+const render=()=>{
+  compute();const c=calc;
+  $('acreTotal').textContent=c.acres.toLocaleString('en-US',{maximumFractionDigits:1});
+  $('sugRobots').textContent=c.sug;$('sugDocks').textContent=c.sug;$('sugZones').textContent=c.zones;
+  F.forEach(f=>{const v=num(S.scores[f.id]),b=band(v);$('v_'+f.id).textContent=v;$('q_'+f.id).classList.toggle('low',b===0);$('r_'+f.id).innerHTML=`<b>${['Barrier','Manageable','Ready'][b]}</b>${esc(f.r[b])}`});
+  const t=tierOf(c.total);
+  $('total').textContent=c.total;$('tier').textContent=t[1];$('tierline').textContent=t[2];$('meter').style.width=c.total+'%';
+  $('bars').innerHTML=F.map(f=>{const v=num(S.scores[f.id]);return`<div class="bar${v<=4?' low':''}"><span class="l">${f.s}</span><span class="t"><i style="width:${v*10}%"></i></span><span class="n">${v}</span></div>`}).join('');
+  const ranked=[...F].sort((a,b)=>S.scores[a.id]-S.scores[b.id]);
+  const top=ranked.slice(0,3);
+  $('top3').innerHTML=top.map(f=>`<li>${f.n} (${S.scores[f.id]})</li>`).join('');
+  // costs
+  $('kSave').textContent=money(c.save);$('kSaveS').textContent=c.save>=0?'lower operating cost per year':'robots cost more per year';
+  $('kPay').textContent=!isFinite(c.pay)?'None':c.pay===0?'Immediate':c.pay.toFixed(1)+' yrs';
+  $('kHrs').textContent=Math.max(0,Math.round(c.hrs)).toLocaleString('en-US');
+  $('kFuel').textContent=Math.round(c.fuel).toLocaleString('en-US');
+  $('cmp').innerHTML=`<thead><tr><th>Cost</th><th>Traditional</th><th>Robotic</th></tr></thead><tbody>
+   <tr><td>Upfront equipment</td><td>${money(c.tInit)}</td><td>${money(c.rCap)}</td></tr>
+   <tr><td>Fuel or electricity</td><td>${money(c.tFuelCost)}</td><td>${money(c.rElec)}</td></tr>
+   <tr><td>Labor</td><td>${money(c.tLabor)}</td><td>${money(c.rLabor)}</td></tr>
+   <tr><td>Repairs, service and parts</td><td>${money(c.tRep)}</td><td>${money(c.rSvc)}</td></tr>
+   <tr><td><b>Annual operating cost</b></td><td><b>${money(c.tAnnual)}</b></td><td><b>${money(c.rAnnual)}</b></td></tr></tbody>`;
+  draw();
+  // plan
+  const lows=ranked.filter(f=>S.scores[f.id]<=5).slice(0,4);
+  const payTxt=!isFinite(c.pay)?'At these numbers the robots don\'t pay back on cost alone, so the case rests on labor freed and consistency.':c.pay===0?'At these numbers the robots cost less upfront and to run.':`At these numbers the extra upfront cost pays back in about ${c.pay.toFixed(1)} years.`;
+  $('verdict').innerHTML=`<b>${c.total}/100 · ${t[1]}</b><p>${esc(t[2])} ${esc(payTxt)} Suggested fleet: ${c.sug} robot${c.sug===1?'':'s'} across ${c.acres.toLocaleString('en-US',{maximumFractionDigits:1})} acres.</p>`;
+  $('fixes').innerHTML=lows.length?lows.map(f=>`<div class="fix"><h3>${f.n}<span>Score ${S.scores[f.id]}</span></h3><ul>${f.fix.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join(''):'<p class="note">No factor scored 5 or below. Confirm your weakest factor in a pilot, then scale.</p>';
+  const p1=c.total>=80?['Plan','Confirm power and dock locations, map all zones and train the robot lead.']:c.total>=60?['Fix','Clear the top barriers above and confirm signal and power at each dock site.']:['Groundwork','Tackle power, connectivity and drainage first. Get board approval for mowing hours.'];
+  const firstArea=AREAS.filter(a=>num(S.areas[a[0]])>0).sort((a,b)=>num(S.areas[a[0]])-num(S.areas[b[0]]))[0];
+  const p2=['Pilot',`Run ${c.total>=80?Math.max(1,Math.ceil(c.sug/2)):Math.min(2,Math.max(1,c.sug))} robot${c.sug>1&&c.total>=80?'s':''} on ${firstArea?firstArea[1].toLowerCase():'your simplest area'} for a full month. Track uptime, cut quality, alerts and crew time.`];
+  const p3=['Scale',`Expand to the full fleet of ${c.sug} in clusters, and move the freed ${Math.max(0,Math.round(c.hrs)).toLocaleString('en-US')} labor hours to detail work.`];
+  $('phases').innerHTML=[p1,p2,p3].map((p,i)=>`<div class="phase"><b>${i+1}. ${p[0]}</b>${esc(p[1])}</div>`).join('');
+  $('mail').href='mailto:benton@turf2050.com?subject='+encodeURIComponent('Robotic Mower Readiness Score: '+c.total+'/100')+'&body='+encodeURIComponent(summary()+'\n\nFacility name:\nLocation:\nBest way to reach me:\n');
+};
+
+const summary=()=>{const c=calc,t=tierOf(c.total);
+  return `ROBOTIC MOWER READINESS SCORE: ${c.total}/100 (${t[1]})\nFacility: ${S.ftype}\nRobot-mowable acres: ${c.acres} · Suggested robots: ${c.sug}\n\nFactor scores:\n`+F.map(f=>`- ${f.n}: ${S.scores[f.id]}/10`).join('\n')+
+  `\n\nCosts (estimates):\n- Traditional operating cost: ${money(c.tAnnual)}/yr\n- Robotic operating cost: ${money(c.rAnnual)}/yr\n- Annual savings: ${money(c.save)}\n- Payback: ${!isFinite(c.pay)?'none on cost alone':c.pay===0?'immediate':c.pay.toFixed(1)+' years'}\n- Labor hours freed: ${Math.max(0,Math.round(c.hrs))}/yr`;
+};
+
+// chart
+const tip=$('tip'),svg=$('chart');let pts=[];
+const draw=()=>{
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const c=calc,yrs=7,narrow=W<520;
+  const tr=[],ro=[];for(let y=0;y<=yrs;y++){tr.push(c.tInit+c.tAnnual*y);ro.push(c.rCap+c.rAnnual*y)}
+  pts=tr.map((v,i)=>({y:i,t:v,r:ro[i]}));
+  const max=Math.max(...tr,...ro,1);
+  const step=Math.pow(10,Math.floor(Math.log10(max/4)));const nice=[1,2,2.5,5,10].map(m=>m*step).find(s=>max/s<=5)||step*10;const top=Math.ceil(max/nice)*nice;
+  const L=narrow?48:64,R=narrow?12:96,T=12,B=30;
+  const x=i=>L+(W-L-R)*i/yrs,y=v=>T+(H-T-B)*(1-v/top);
+  let g='';
+  for(let v=0;v<=top;v+=nice){g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v>=1000?'$'+(v/1000).toLocaleString('en-US')+'k':'$'+v}</text>`}
+  for(let i=0;i<=yrs;i++)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${narrow?(i%2?'':'Y'+i):(i===0?'Start':'Year '+i)}</text>`;
+  const line=(arr,col)=>`<polyline points="${arr.map((v,i)=>x(i)+','+y(v)).join(' ')}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>`+arr.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${col}" stroke="var(--panel)" stroke-width="2"/>`).join('');
+  g+=line(tr,'var(--trad)')+line(ro,'var(--robo)');
+  if(!narrow){let ty=y(tr[yrs]),ry=y(ro[yrs]);if(Math.abs(ty-ry)<18){if(ty<ry){ty-=9;ry+=9}else{ty+=9;ry-=9}}
+    g+=`<text x="${W-R+8}" y="${ty+4}" font-size="13" font-weight="700" fill="var(--ink)">Traditional</text><text x="${W-R+8}" y="${ry+4}" font-size="13" font-weight="700" fill="var(--ink)">Robotic</text>`}
+  const cross=pts.findIndex(p=>p.r<=p.t);
+  if(cross>0){g+=`<line x1="${x(cross)}" x2="${x(cross)}" y1="${T}" y2="${H-B}" stroke="var(--mute)" stroke-dasharray="3 4"/><text x="${x(cross)+6}" y="${T+12}" font-size="12" fill="var(--mute)">Robots ahead</text>`}
+  g+=`<line id="xh" y1="${T}" y2="${H-B}" stroke="var(--mute)" opacity="0"/><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent" id="hit"/>`;
+  svg.innerHTML=g;
+  const hit=svg.querySelector('#hit'),xh=svg.querySelector('#xh');
+  const show=e=>{const r=svg.getBoundingClientRect();const px=(e.touches?e.touches[0].clientX:e.clientX)-r.left;const i=Math.max(0,Math.min(yrs,Math.round((px-L)/(W-L-R)*yrs)));const p=pts[i];
+    xh.setAttribute('x1',x(i));xh.setAttribute('x2',x(i));xh.setAttribute('opacity',1);
+    tip.innerHTML=`<b>${i===0?'Start':'Year '+i}</b>Traditional ${money(p.t)}<br>Robotic ${money(p.r)}<br>Difference ${money(p.t-p.r)}`;
+    tip.style.opacity=1;const tw=tip.offsetWidth;tip.style.left=Math.min(W-tw,Math.max(0,x(i)+12-(x(i)+12+tw>W?tw+24:0)))+'px';tip.style.top=(T+4)+'px'};
+  hit.addEventListener('mousemove',show);hit.addEventListener('touchstart',show,{passive:true});hit.addEventListener('touchmove',show,{passive:true});
+  hit.addEventListener('mouseleave',()=>{tip.style.opacity=0;xh.setAttribute('opacity',0)});
+};
+const ro=new ResizeObserver(()=>draw());ro.observe(svg);
+
+// events
+document.addEventListener('input',e=>{const el=e.target,id=el.id;
+  if(id==='ftype')S.ftype=el.value;else if(id==='apr')S.apr=num(el.value);
+  else if(id.startsWith('a_'))S.areas[id.slice(2)]=num(el.value);
+  else if(id.startsWith('s_'))S.scores[id.slice(2)]=num(el.value);
+  else if(id in S)S[id]=num(el.value);else return;
+  save();render()});
+$('useSug').addEventListener('click',()=>{compute();S.rN=calc.sug;$('rN').value=calc.sug;save();render()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary());$('status').textContent='Summary copied. Paste it into an email, a board memo or your notes.'}catch(e){$('status').textContent='Copy was blocked here. Email benton@turf2050.com with your score instead.'}});
+$('reset').addEventListener('click',()=>{S=defaults();save();fill();render();$('status').textContent='Reset to the starting values.'});
+fill();render();
+}
+</script>
+</body>
+</html>
